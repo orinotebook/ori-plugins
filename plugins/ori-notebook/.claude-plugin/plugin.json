@@ -19,7 +19,7 @@
   ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://github.com/orinotebook/ori-plugins",
-  "supportUrl": "mailto:support@orinotebook.com",
+  "supportUrl": "https://github.com/orinotebook/ori-plugins/issues",
   "privacyPolicyUrl": "https://www.orinotebook.com/privacy",
   "termsOfServiceUrl": "https://www.orinotebook.com/terms"
 }

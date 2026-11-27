@@ -3,7 +3,7 @@
   "version": "1.139.1",
   "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press.",
   "author": {
-    "name": "Ori Labs"
+    "name": "Ori Notebook"
   },
   "homepage": "https://www.orinotebook.com/",
   "repository": "https://github.com/orinotebook/ori-plugins",

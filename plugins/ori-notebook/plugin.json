@@ -4,7 +4,7 @@
   "version": "1.139.1",
   "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press.",
   "author": {
-    "name": "Ori Labs",
+    "name": "Ori Notebook",
     "url": "https://www.orinotebook.com/"
   },
   "homepage": "https://www.orinotebook.com/",
@@ -26,7 +26,7 @@
         "shortDescription": "Save and find pages in your notebooks",
         "longDescription": "Save pages to your Ori notebooks, find and read what you wrote, add to a list and tick a task. Ori keeps your notebooks as Markdown files on your computer; every change an agent makes is marked in Ori and undone in one press. Needs Ori Notebook installed on the computer the agent runs on.",
         "category": "Productivity",
-        "developerName": "Ori Labs",
+        "developerName": "Ori Notebook",
         "defaultPrompt": [
           "Save a summary of this conversation in my Work notebook.",
           "What did I write about the quarterly plan last week?",

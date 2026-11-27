@@ -13,7 +13,38 @@ claude plugin marketplace add orinotebook/ori-plugins
 claude plugin install ori-notebook@ori-plugins
 ```
 
-**Codex, Cursor, GitHub Copilot, OpenCode and other agents**
+**Codex**
+
+```
+codex plugin marketplace add orinotebook/ori-plugins
+codex plugin add ori-notebook@ori-plugins
+```
+
+**Gemini CLI**
+
+```
+gemini extensions install https://github.com/orinotebook/ori-plugins
+```
+
+**Antigravity**
+
+```
+agy plugin install https://github.com/orinotebook/ori-plugins
+```
+
+**Grok Build**
+
+```
+grok plugin install "orinotebook/ori-plugins#plugins/ori-notebook" --trust
+```
+
+**Hermes**
+
+```
+hermes plugins install https://github.com/orinotebook/ori-plugins/tree/main/plugins/ori-notebook
+```
+
+**Cursor, GitHub Copilot, OpenCode and other agents**
 
 ```
 npx skills add https://github.com/orinotebook/ori-plugins
@@ -28,7 +59,7 @@ Ori Notebook installs this same skill for Claude Code and Codex on its first run
 - `plugins/ori-notebook/skills/ori-notebook/SKILL.md`: what an agent reads first: how to save, find, read and change pages, and the rules.
 - `manual.md` beside it: the long manual (properties, saved views, canvases, the block forms), read only when the work needs it.
 
-Skill version 1.139.1. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
+Skill version 1.139.2. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
 
 ## Privacy
 

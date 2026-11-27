@@ -1,13 +1,13 @@
 ---
 name: ori-notebook
 description: Use Ori Notebook, the person's notes app on this computer. Use whenever the person mentions Ori, Ori Notebook, their notebook or notebooks, a notebook or section of theirs by name, or asks to save, put, file or add something as a note or a page, to find or read what they wrote, or to tick a task in their notes; when they ask you to report to Ori or to report when you finish; and when they ask for a page, report, dashboard, log or tracker about something of their own (a job search, their money, their training), which lives in Ori. Works through the `ori` command (ori save, ori add, ori find, ori read, ori report).
-version: 1.139.1
+version: 1.139.2
 license: MIT
 ---
 
 # Ori Notebook
 
-Skill version 1.139.1. The person keeps their notes in Ori Notebook. Their notebooks are folders of plain Markdown on this computer, in `Documents/Ori Notebook/`: a **notebook** is a folder, a **section** is a folder inside it, a **page** is a `.md` file. Ori shows them; you reach them by name. A notebook can show its root as one section named after the notebook, with its folders inside. Address a page in it by the section's name and the folder path (`--section "Clients/Acme/2025"`).
+Skill version 1.139.2. The person keeps their notes in Ori Notebook. Their notebooks are folders of plain Markdown on this computer, in `Documents/Ori Notebook/`: a **notebook** is a folder, a **section** is a folder inside it, a **page** is a `.md` file. Ori shows them; you reach them by name. A notebook can show its root as one section named after the notebook, with its folders inside. Address a page in it by the section's name and the folder path (`--section "Clients/Acme/2025"`).
 
 **Use the `ori` tools when your session has them** (`mcp__ori__save_page`, `overview`, `find`, `read_page`, `add_to_page`, `edit_page`, `check_task`, `comment`, `organize`, `review`, `show_in_ori`, `list_notebooks`, `page_forms`, `save_html`; Ori registered them for you): they write even where your shell's sandbox cannot. Otherwise use the `ori` command, which Ori put on this computer's PATH; the examples below are the command, and each tool takes the same names.
 
@@ -73,7 +73,7 @@ A folder you work in (a repo, or any folder) may be linked to a project in Ori: 
 - Before you start: `ori resume` (the `resume` tool). It answers for this folder's project: Now, your lane's open handoff (the lane is the git branch), other open lanes, the decisions in force, and the absolute path of Agent files.
 - When you finish work that changed something in this project, end with: `ori handoff` (`hand_off`) (done, next, not verified, the Now lines that changed). A question or a read needs none. JSON on stdin: `{"title": "what you did", "done": [], "next": [], "not_verified": [], "now_add": ["a line true today"], "now_retire": [{"line": "as Now says it", "why": "changed"}], "decisions": [{"decision": "one sentence", "why": "…", "replaces": "the decision it replaces"}]}`. A Now line leaves only by name, with `changed` or `was_wrong`.
 - Keep the front short (6 lines a heading, 200 characters a line, Now under 15 lines). The long version (a full handoff, context, logs, research) goes in Agent files, written with your own file tools; `"file": "<its path there>"` links it from the row. Agent files is never pushed to a session and is left out of everyday search; `ori find <words> --notebook "<project>"` searches it.
-- "Use Ori for this project" is `ori link` in the folder: it makes the project (named after the folder) when there is none. `ori link --line` also writes one line in AGENTS.md for agents without Ori; the person decides whether to commit it.
+- "Use Ori for this project" is `ori link` in the folder: it makes the project (named after the folder) when there is none. `ori link --line` also puts one line for agents without Ori in the folder's instructions file for agents; the person decides whether to commit it.
 
 ## When ori says no
 

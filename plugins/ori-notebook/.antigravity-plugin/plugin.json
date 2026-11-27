@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ori-notebook",
+  "displayName": "Ori Notebook",
+  "version": "1.139.2",
+  "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press.",
+  "author": {
+    "name": "Ori Notebook",
+    "url": "https://www.orinotebook.com/"
+  },
+  "homepage": "https://www.orinotebook.com/",
+  "repository": "https://github.com/orinotebook/ori-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ori",
+    "notes",
+    "notebook",
+    "markdown",
+    "local-first",
+    "pkm"
+  ],
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Save a summary of this conversation in my Work notebook.",
+    "What did I write about the quarterly plan last week?",
+    "Tick \"book the dentist\" off my Home tasks."
+  ]
+}

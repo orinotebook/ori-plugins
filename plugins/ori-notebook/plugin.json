@@ -33,7 +33,9 @@
           "Tick \"book the dentist\" off my Home tasks."
         ],
         "websiteURL": "https://www.orinotebook.com/",
+        "supportURL": "mailto:support@orinotebook.com",
         "privacyPolicyURL": "https://www.orinotebook.com/privacy",
+        "termsOfServiceURL": "https://www.orinotebook.com/terms",
         "logo": "./assets/icon.png"
       }
     }

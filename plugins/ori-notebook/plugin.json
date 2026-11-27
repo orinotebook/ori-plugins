@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ori-notebook",
+  "version": "1.139.1",
+  "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press.",
+  "author": {
+    "name": "Ori Labs",
+    "url": "https://www.orinotebook.com/"
+  },
+  "homepage": "https://www.orinotebook.com/",
+  "repository": "https://github.com/orinotebook/ori-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ori",
+    "notes",
+    "notebook",
+    "markdown",
+    "local-first",
+    "pkm"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Ori Notebook",
+        "shortDescription": "Save and find pages in your notebooks",
+        "longDescription": "Save pages to your Ori notebooks, find and read what you wrote, add to a list and tick a task. Ori keeps your notebooks as Markdown files on your computer; every change an agent makes is marked in Ori and undone in one press. Needs Ori Notebook installed on the computer the agent runs on.",
+        "category": "Productivity",
+        "developerName": "Ori Labs",
+        "defaultPrompt": [
+          "Save a summary of this conversation in my Work notebook.",
+          "What did I write about the quarterly plan last week?",
+          "Tick \"book the dentist\" off my Home tasks."
+        ],
+        "websiteURL": "https://www.orinotebook.com/",
+        "privacyPolicyURL": "https://www.orinotebook.com/privacy",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

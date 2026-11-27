@@ -1,0 +1,20 @@
+{
+  "name": "ori-plugins",
+  "interface": {
+    "displayName": "Ori Notebook"
+  },
+  "plugins": [
+    {
+      "name": "ori-notebook",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ori-notebook"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

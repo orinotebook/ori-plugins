@@ -1,0 +1,16 @@
+{
+  "name": "ori-plugins",
+  "owner": {
+    "name": "Ori Labs"
+  },
+  "metadata": {
+    "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press."
+  },
+  "plugins": [
+    {
+      "name": "ori-notebook",
+      "source": "./plugins/ori-notebook",
+      "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press."
+    }
+  ]
+}

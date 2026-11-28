@@ -44,7 +44,15 @@ grok plugin install "orinotebook/ori-plugins#plugins/ori-notebook" --trust
 hermes plugins install https://github.com/orinotebook/ori-plugins/tree/main/plugins/ori-notebook
 ```
 
-**Cursor, GitHub Copilot, OpenCode and other agents**
+**Cursor**
+
+```
+cursor-agent plugin marketplace add github.com/orinotebook/ori-plugins
+```
+
+Then install ori-notebook from `/plugins`. To move to a new version, remove the marketplace (`cursor-agent plugin marketplace remove ori-plugins`), add it again and install again: Cursor's `marketplace update` keeps the first copy for now.
+
+**GitHub Copilot, OpenCode and other agents**
 
 ```
 npx skills add https://github.com/orinotebook/ori-plugins
@@ -59,7 +67,7 @@ Ori Notebook installs this same skill for Claude Code and Codex on its first run
 - `plugins/ori-notebook/skills/ori-notebook/SKILL.md`: what an agent reads first: how to save, find, read and change pages, and the rules.
 - `manual.md` beside it: the long manual (properties, saved views, canvases, the block forms), read only when the work needs it.
 
-Skill version 1.139.3. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
+Skill version 1.139.4. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
 
 ## Privacy
 

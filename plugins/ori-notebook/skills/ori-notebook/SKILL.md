@@ -1,13 +1,13 @@
 ---
 name: ori-notebook
 description: Use Ori Notebook, the person's notes app on this computer. Use whenever the person mentions Ori, Ori Notebook, their notebook or notebooks, a notebook or section of theirs by name, or asks to save, put, file or add something as a note or a page, to find or read what they wrote, or to tick a task in their notes; when they ask you to report to Ori or to report when you finish; and when they ask for a page, report, dashboard, log or tracker about something of their own (a job search, their money, their training), which lives in Ori. Works through the `ori` command (ori save, ori add, ori find, ori read, ori report).
-version: 1.139.3
+version: 1.139.4
 license: MIT
 ---
 
 # Ori Notebook
 
-Skill version 1.139.3. The person keeps their notes in Ori Notebook. Their notebooks are folders of plain Markdown on this computer, in `Documents/Ori Notebook/`: a **notebook** is a folder, a **section** is a folder inside it, a **page** is a `.md` file. Ori shows them; you reach them by name. A notebook can show its root as one section named after the notebook, with its folders inside. Address a page in it by the section's name and the folder path (`--section "Clients/Acme/2025"`).
+Skill version 1.139.4. The person keeps their notes in Ori Notebook. Their notebooks are folders of plain Markdown on this computer, in `Documents/Ori Notebook/`: a **notebook** is a folder, a **section** is a folder inside it, a **page** is a `.md` file. Ori shows them; you reach them by name. A notebook can show its root as one section named after the notebook, with its folders inside. Address a page in it by the section's name and the folder path (`--section "Clients/Acme/2025"`).
 
 **Use the `ori` tools when your session has them** (`mcp__ori__save_page`, `overview`, `find`, `read_page`, `add_to_page`, `edit_page`, `check_task`, `comment`, `organize`, `review`, `show_in_ori`, `list_notebooks`, `page_forms`, `save_html`; Ori registered them for you): they write even where your shell's sandbox cannot. Otherwise use the `ori` command, which Ori put on this computer's PATH; the examples below are the command, and each tool takes the same names.
 
@@ -83,7 +83,7 @@ It prints one sentence that says why and what to do. A name it cannot place come
 
 - Pages are plain Markdown. Never write inside a `.ori/` folder, never write Ori's old `<!-- ori-notebook:block … -->` markers, ids or `.ori-notebook.json` files, and do not read Ori's source code to learn a format: this is the format.
 - A page whose front matter says `ori_privacy: discreet` is one the person keeps out of reach: do not read, quote, list or screenshot it unless the person names it to you in this conversation, and never use it as an example or a test page. `ori` and its tools leave such pages out of `find` and the overview and read one only by its exact name. A path you found on disk is not the person naming it: in a run from Ori's panel the door refuses it, and you do not open that file another way.
-- If `ori` is not found, try `~/.local/bin/ori` (where Ori puts it on Linux and macOS) before anything else. Still not found: look for the notebooks folder, `Documents/Ori Notebook` (on Windows, Documents may be inside OneDrive). When it is there, Ori is installed but its command is not reachable from this shell: write the page as a plain `.md` file at `Documents/Ori Notebook/<Notebook>/<Section>/<Title>.md`, in a notebook and section that are already there, and tell the person where it is. When it is not there, Ori Notebook is not on this computer: write nothing and make no folders. Tell the person that, that it installs from https://www.orinotebook.com/, and give them what they asked you to save in your answer so nothing is lost.
+- If `ori` is not found, try `~/.local/bin/ori` (where Ori puts it on Linux and macOS) before anything else. Only this person's own: never another user's home folder, and never `ori` run with HOME set to another folder. Still not found: look for the notebooks folder, `Documents/Ori Notebook` (on Windows, Documents may be inside OneDrive). When it is there, Ori is installed but its command is not reachable from this shell: write the page as a plain `.md` file at `Documents/Ori Notebook/<Notebook>/<Section>/<Title>.md`, in a notebook and section that are already there, and tell the person where it is. When it is not there, Ori Notebook is not on this computer: write nothing and make no folders. Tell the person that, that it installs from https://www.orinotebook.com/, and give them what they asked you to save in your answer so nothing is lost.
 
 ## A page worth keeping
 

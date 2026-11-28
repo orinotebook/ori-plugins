@@ -1,5 +1,5 @@
 {
   "name": "ori-notebook",
-  "version": "1.139.3",
+  "version": "1.139.4",
   "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press."
 }

@@ -1,6 +1,6 @@
 {
   "name": "ori-notebook",
-  "version": "1.175.0",
+  "version": "1.176.0",
   "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press.",
   "author": {
     "name": "Ori Notebook",
@@ -17,7 +17,7 @@
     "local-first",
     "pkm"
   ],
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./assets/icon.png",
   "documentationUrl": "https://github.com/orinotebook/ori-plugins",
   "supportUrl": "https://www.orinotebook.com/support",
   "privacyPolicyUrl": "https://www.orinotebook.com/privacy",

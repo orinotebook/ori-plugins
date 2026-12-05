@@ -1,13 +1,13 @@
 ---
 name: ori-notebook
 description: Use Ori Notebook, the person's notes app on this computer. Use whenever the person mentions Ori, Ori Notebook, their notebook or notebooks, a notebook or section of theirs by name, or asks to save, put, file or add something as a note or a page, to find or read what they wrote, or to tick a task in their notes; when they ask you to report to Ori or to report when you finish; and when they ask for a page, report, dashboard, log or tracker about something of their own (a job search, their money, their training), which lives in Ori. Works through the `ori` command (ori save, ori add, ori find, ori read, ori report).
-version: 1.175.0
+version: 1.176.0
 license: MIT
 ---
 
 # Ori Notebook
 
-Skill version 1.175.0. The person keeps their notes in Ori Notebook. Their notebooks are folders of plain Markdown on this computer, in `Documents/Ori Notebook/`: a **notebook** is a folder, a **section** is a folder inside it, a **page** is a `.md` file. Ori shows them; you reach them by name. A notebook can show its root as one section named after the notebook, with its folders inside. Address a page in it by the section's name and the folder path (`--section "Clients/Acme/2025"`).
+Skill version 1.176.0. The person keeps their notes in Ori Notebook. Their notebooks are folders of plain Markdown on this computer, in `Documents/Ori Notebook/`: a **notebook** is a folder, a **section** is a folder inside it, a **page** is a `.md` file. Ori shows them; you reach them by name. A notebook can show its root as one section named after the notebook, with its folders inside. Address a page in it by the section's name and the folder path (`--section "Clients/Acme/2025"`).
 
 **Use the `ori` tools when your session has them** (`mcp__ori__save_page`, `overview`, `find`, `read_page`, `add_to_page`, `edit_page`, `check_task`, `comment`, `organize`, `review`, `show_in_ori`, `list_notebooks`, `page_forms`, `save_html`; Ori registered them for you): they write even where your shell's sandbox cannot. Otherwise use the `ori` command, which Ori put on this computer's PATH; the examples below are the command, and each tool takes the same names.
 

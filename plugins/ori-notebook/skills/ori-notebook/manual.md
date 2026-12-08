@@ -1,6 +1,6 @@
 # Ori Notebook — the agent's manual
 
-Skill version 1.178.0. Ori is a local-first Markdown notebook whose agent surface is review-first: you propose, the person decides, and nothing reaches disk until they accept.
+Skill version 1.179.0. Ori is a local-first Markdown notebook whose agent surface is review-first: you propose, the person decides, and nothing reaches disk until they accept.
 
 Sections: `trust`, `door`, `shape`, `reading`, `writing`, `cli`, `templates`, `ori-folder`, `talking`, `blocks`, `properties`, `bases`, `canvas`, `shapes`, `refusals`.
 

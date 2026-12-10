@@ -67,7 +67,7 @@ Ori Notebook installs this same skill for Claude Code and Codex on its first run
 - `plugins/ori-notebook/skills/ori-notebook/SKILL.md`: what an agent reads first: how to save, find, read and change pages, and the rules.
 - `manual.md` beside it: the long manual (properties, saved views, canvases, the block forms), read only when the work needs it.
 
-Skill version 1.181.0. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
+Skill version 1.183.0. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
 
 ## Privacy
 

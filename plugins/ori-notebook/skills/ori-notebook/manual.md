@@ -1,6 +1,6 @@
 # Ori Notebook — the agent's manual
 
-Skill version 1.189.0. Ori is a local-first Markdown notebook whose agent surface is review-first: you propose, the person decides, and nothing reaches disk until they accept.
+Skill version 1.190.0. Ori is a local-first Markdown notebook whose agent surface is review-first: you propose, the person decides, and nothing reaches disk until they accept.
 
 Sections: `trust`, `door`, `shape`, `reading`, `writing`, `cli`, `templates`, `ori-folder`, `talking`, `blocks`, `properties`, `bases`, `canvas`, `shapes`, `refusals`.
 
@@ -77,7 +77,7 @@ An agent in its own session on the computer where Ori is installed (Claude Code,
 
 A page is named by its name or its place, `Work ▸ Job posts ▸ Applications`. Names match the way people say them (case, accents, dashes, a unique start); a name that could be two things is refused with both, a near miss asks. Every write answers with a RECEIPT whose `message` says where the page is ("Saved to Work ▸ Job posts ▸ Applications."): repeat it to the person. A notebook whose copy here stopped syncing is refused with the device that has the live one; never write the page anywhere else instead.
 
-Every write through `ori` or these tools is recorded with who made it (an agent by its name: `--as` names an agent, never the person and never Ori) and marked in Ori until the person sees it, with one press to put it back: a pin, a comment, a property and an `ori accept` from your shell included. `--ask` (the tools: `ask_first`) on save, add, edit and set changes nothing yet: it leaves the change in Ori as your suggestion, named for you, for the person to accept; use it only for a rewrite of their own words they did not ask for in those terms, never by default and never because a change is big.
+Every write through `ori` or these tools is recorded with who made it (an agent by its name: `--as` names an agent, never the person and never Ori) and marked in Ori until the person sees it, with one press to put it back: a pin, a comment, a property and an `ori accept` from your shell included. `--ask` (the tools: `ask_first`) on save, add, edit and set changes nothing yet: it leaves the change in Ori as your suggestion, named for you, for the person to accept, so tell them you suggested it ("I suggested changing the lead to Sam"), never that it changed; use it only for a rewrite of their own words they did not ask for in those terms, never by default and never because a change is big.
 
 Inside a run Ori started, these verbs keep the boundary: `ori save` stages a create proposal and `ori add|edit|tick` refuse (exit 3); on a run's server `edit_page`, `add_to_page` and `check_task` STAGE the change as the run's proposal for review, and the other door tools are not there.
 

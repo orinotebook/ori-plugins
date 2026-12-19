@@ -1,6 +1,6 @@
 # Ori Notebook — the agent's manual
 
-Skill version 1.198.0. Ori is a local-first Markdown notebook whose agent surface is review-first: you propose, the person decides, and nothing reaches disk until they accept.
+Skill version 1.199.0. Ori is a local-first Markdown notebook whose agent surface is review-first: you propose, the person decides, and nothing reaches disk until they accept.
 
 Sections: `trust`, `door`, `shape`, `reading`, `writing`, `cli`, `templates`, `ori-folder`, `talking`, `blocks`, `properties`, `bases`, `canvas`, `shapes`, `refusals`.
 
@@ -72,6 +72,7 @@ An agent in its own session on the computer where Ori is installed (Claude Code,
 | `ori assistants`, `ori assistants make|edit|delete "<name>"` | `assistants`, `make_assistant` | The person's assistants in Ori's panel: each answers only from its place (a section or the notebook), in a voice (a skill page or one line), and changes no note unless it may. Make, edit or delete one only when they ask |
 | `ori ask "<assistant>" "<question>" --with <file>` | `ask_assistant` | Ask one of those assistants when the person tells you to: it answers from its own pages only, with a verdict on what you pass, the changes to make and quotes. An answer it could not give comes back saying so, with its pages to judge from |
 | `ori resume`, `ori handoff < handoff.json`, `ori link ["<project>"]` (`--line`), `ori unlink` | `resume`, `hand_off` | a project linked to the folder you work in: where it stands before you start, what you did and what is true now after work that changed it |
+| `ori sql "<sql>"` | `ask_notes` | one read-only SQLite query over every page an agent may list (pages, lines, tasks, events, tags, links, context, the rows_ tables; `select * from tables` describes them): where ask_notes is listed it stands in for `find`, `overview` and `list_notebooks`, which it takes off the list |
 | `ori find <words>` | `find` | pages by their words, or by the section or notebook they are in, across every notebook; also the text files beside them (`.csv`, `.txt`, code) and the words an HTML page shows |
 | `ori secrets`, `ori run --secret NAME -- <cmd>`, `ori secret set\|ask\|write NAME`, `ori inject` | `list_secrets`, `ask_secret` | secrets by NAME, never a value: run a command with one, keep what a program printed (`set --from -- <cmd>`), ask the person (they paste it into Ori; never in the chat), write one into a file. A page holds `ori-secret://<Notebook>/<NAME>`: write that, never a value |
 | `ori read <page>` (`--part`, `--lines`, `--whole`) | `read_page` | a page's Markdown and the line to cite it with; a long page reads as its start and outline, then the part you ask for; it names the page's subpages and the pages it links to and from; a file in a section (a PDF, a Word file, a `.csv`, an HTML page) reads by its name (`--blocks` gives the block view a proposal is built from) |

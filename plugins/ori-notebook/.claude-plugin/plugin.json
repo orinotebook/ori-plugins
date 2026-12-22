@@ -1,0 +1,21 @@
+{
+  "name": "ori-notebook",
+  "version": "2.0.0",
+  "description": "Save, find, read and change pages in Ori Notebook, the notes app on your computer, when you ask. Needs Ori Notebook installed.",
+  "author": {
+    "name": "Ori Notebook",
+    "url": "https://www.orinotebook.com/"
+  },
+  "homepage": "https://www.orinotebook.com/",
+  "repository": "https://github.com/orinotebook/ori-plugins",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "notebook",
+    "markdown"
+  ],
+  "documentationUrl": "https://github.com/orinotebook/ori-plugins",
+  "supportUrl": "https://www.orinotebook.com/support",
+  "privacyPolicyUrl": "https://www.orinotebook.com/privacy",
+  "termsOfServiceUrl": "https://www.orinotebook.com/terms"
+}

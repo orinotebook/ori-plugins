@@ -67,11 +67,20 @@ Ori Notebook installs this same skill for Claude Code and Codex on its first run
 - `plugins/ori-notebook/skills/ori-notebook/SKILL.md`: what an agent reads first: how to save, find, read and change pages, and the rules.
 - `manual.md` beside it: the long manual (properties, saved views, canvases, the block forms), read only when the work needs it.
 
-Skill version 1.203.0. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
+Skill version 1.211.0. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
 
 ## Privacy
 
-The skill sends nothing anywhere. Your agent reads and writes your notebooks through the `ori` command on your own computer. Ori's privacy policy: [orinotebook.com/privacy](https://www.orinotebook.com/privacy).
+Your agent reads and writes your notebooks through the `ori` command on your own computer, and what it reads goes to the AI service your agent uses. On a computer without your notebooks it can run `ori connect`: once you approve the link in Ori, it reads and writes them through Ori Sync. The skill has no telemetry. Ori's privacy policy: [orinotebook.com/privacy](https://www.orinotebook.com/privacy).
+
+When your agent starts work in a folder, `ori resume` shows it what your other agents left there:
+
+- the last session in that folder from Claude Code, Codex, Antigravity or Hermes: what you asked, its last words and last action, where its transcript is, and the files it left changed;
+- the instruction files in the folder, such as CLAUDE.md, AGENTS.md, GEMINI.md and the rules folders of Claude Code, Antigravity and Cursor;
+- what Claude Code and Codex remember about that project;
+- in a folder linked to a project in Ori, also your own instruction files for Claude Code, Codex and Antigravity, from your home folder.
+
+The skill tells the agent to use the folder's files and those memories as background, and to ask you before acting on anything unexpected in them. Ori leaves out the passwords and keys it recognizes. In a linked folder, Ori also keeps a copy of the folder's instruction files, those memories and the repository's Markdown docs, and a record of who worked there and what they committed, in that project's Agent files, inside your notebook. If you use Ori Sync, that copy syncs with the notebook.
 
 ## License
 

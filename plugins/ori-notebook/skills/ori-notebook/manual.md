@@ -1,8 +1,8 @@
 # Ori Notebook — the agent's manual
 
-Skill version 1.250.0. Ori is a local-first Markdown notebook whose agent surface is review-first: you propose, the person decides, and nothing reaches disk until they accept.
+Skill version 1.254.0. Ori is a local-first Markdown notebook whose agent surface is review-first: you propose, the person decides, and nothing reaches disk until they accept.
 
-Sections: `trust`, `door`, `shape`, `reading`, `writing`, `slides`, `design`, `office`, `cli`, `templates`, `ori-folder`, `talking`, `blocks`, `properties`, `bases`, `canvas`, `shapes`, `refusals`.
+Sections: `trust`, `door`, `shape`, `reading`, `writing`, `slides`, `design`, `office`, `workbook`, `cli`, `templates`, `ori-folder`, `talking`, `blocks`, `properties`, `bases`, `canvas`, `shapes`, `refusals`.
 
 ## You propose; the person decides
 
@@ -102,7 +102,7 @@ A vault is a folder. Everything a human authored is visible in it; everything th
 | `<!-- ori-notebook:block id="…" type="…" -->` | the OLD format: a note Ori has not converted yet. Its blocks read and cite exactly the same way; never write a marker into a note. |
 | `View.base` | a **saved view** over the notebook's properties (Obsidian's Bases format). |
 | `Canvas.canvas` | a spatial canvas (JSON Canvas). |
-| `Budget.html` | an **HTML page**: a single self-contained file that RUNS in its tab, sandboxed, and inside a note as a live card (`![[Budget.html]]`). Make one with `create_document` at a `.html` path, the whole file as the body: inline every script, style and picture (data: URLs), no network (nothing outside the file loads), no storage (nothing it computes is kept: what must last goes in the file's own text). Change one with `replace_source_file`, the page named by `target.path` and the whole new file as `revision.text`: the person sees the page run and the lines that change, and Reject or Undo keeps the page as it was. For something a person touches: a calculator, a small simulation, an interactive chart. Make it look finished at any width, in light and dark, with real labels a person reads. Ori sets data-theme="light" or "dark" on the page's <html>: put the colours in CSS variables on :root, set the dark ones under :root[data-theme="dark"] and again under @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }, and set color-scheme to match. Leave the page's own background transparent and use the system font stack (system-ui), so it sits on the note's paper in Ori's type; no title bar or frame of its own (Ori draws the frame); a tool sits centred in a readable width, a picture fills the width it is given, and numbers are in tabular figures. |
+| `Budget.html` | an **HTML page**: a single self-contained file that RUNS in its tab, sandboxed, and inside a note as a live card (`![[Budget.html]]`). Make one with `create_document` at a `.html` path, the whole file as the body: inline every script, style and picture (data: URLs), no network (nothing outside the file loads). Storage: a page opens fresh every time, and nearly every page should (an interactive diagram, a simulation, a quiz or flashcards, a chart to explore, a calculator): save nothing there, not an answer, a score, a slider, an open tab. Save only when the page IS the person's own record, added to over days, and losing it would hurt (habits ticked, a log, a list, a plan they fill in), or when they ask. Then localStorage works, and Ori keeps it in a plain file beside the page: save on every change, one plainly named JSON key per thing, starting empty, never with samples. Unsure, save nothing. Changing a page that saves, keep its keys and read their old shape: what they entered must still be there. Change one with `replace_source_file`, the page named by `target.path` and the whole new file as `revision.text`: the person sees the page run and the lines that change, and Reject or Undo keeps the page as it was. For something a person touches: a calculator, a small simulation, an interactive chart. Make it look finished at any width, in light and dark, with real labels a person reads. Ori sets data-theme="light" or "dark" on the page's <html>: put the colours in CSS variables on :root, set the dark ones under :root[data-theme="dark"] and again under @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }, and set color-scheme to match. Leave the page's own background transparent and use the system font stack (system-ui), so it sits on the note's paper in Ori's type; no title bar or frame of its own (Ori draws the frame); a tool sits centred in a readable width, a picture fills the width it is given, and numbers are in tabular figures. |
 | `Sources/Paper.pdf` | an imported file. Ori reads it into text you reach by the name `Sources/Paper.pdf.md` (its **shadow note**): every Ori tool takes that name, but a link or citation in a note names the document itself, `[[Paper.pdf]]`, `[[Paper.pdf#^block-id]]` or `[[Paper.pdf#page=4]]`, never `Paper.pdf.md` (that name is for tools: the handle exists only on a device that has read the file). The bytes live at `.ori/notebook/derived/Sources/Paper.pdf.md` with its pictures in `Paper.pdf.assets/` beside them, read-only to you like the rest of `.ori/`. |
 
 A note's title is its `# ` heading, not a property. A page may have none: the person took its header off (File ▸ Hide title), and the page starts at its first line, which the list shows when the file has a default name. `read_page` says `no_title` for such a page: keep it without one when you rewrite it, and never add a heading to give it back (the person does, with Show title). `ori save --no-title` / `save_page` `no_title` makes one: the title names the file only. Links are `[[Note name]]`, resolved by name; a Markdown link whose destination is a note (`[Three laws](Three%20laws%20of%20motion.md)`, what Obsidian writes with wikilinks off) is the SAME link — it resolves, counts as a backlink and is rewritten on rename — so write links in whichever spelling the notebook already uses; tags are `#tag` in the body or a `tags:` property. Inline styles are Markdown's plus the three it lacks, spelled the way Obsidian reads them: `==text==` is a highlight (one whose text starts with 🔴, 🟠, 🟢, 🔵 or 🟣 and a space is that colour, as Obsidian 1.14 reads it: keep the emoji you found), `<u>text</u>` an underline, `<span style="color: #CC5B52">text</span>` a text colour; a task is `- [ ]` or `- [x]`, and any other single character in the brackets (`- [-]`, `- [/]`) is a task in a state of the person's own — keep the character you found. A task's day is `📅 2026-12-01` at its line's end (Obsidian Tasks' spelling) and its reminder `⏰ 2026-12-01 17:00`, written just left of the `📅` and of every other Tasks field (`- [ ] Pay rent ⏰ 2026-12-01 17:00 📅 2026-12-01 🔁 every month`), so Tasks still reads them; the person sees them as one chip and sets them by pressing it. Ori shows the reminder at that time while it is open (and on Windows hands it to Windows, as for an event); a day alone rings nothing. Set them only when the person asks, with `edit_page` (`ori edit`) on that line; `ori tasks` lists each task's WHEN.
@@ -111,7 +111,7 @@ A note's title is its `# ` heading, not a property. A page may have none: the pe
 
 ## Reading a notebook well
 
-Read before you write. Every write verb except `create_document` needs a `content_hash` you can only get from a read. A proposal's target block needs its current content_hash, exactly as a read returned it (target.after_content_hash to add after a block, target.content_hash to rewrite one): read_document with format "compact" carries it in each block's ⟦block_id content_hash⟧ mark, read_block(doc_id, block_id) returns it as content_hash, and so do search_blocks hits and read_document's default "json"; format "text" leaves hashes out.
+Read before you write. Every write verb except `create_document` needs a `content_hash` you can only get from a read. A proposal's target block needs its current content_hash, exactly as a read returned it (target.after_content_hash to add after a block, target.content_hash to rewrite one): read_document with format "compact" marks each block ⟦block_id content_hash⟧; read_block, search_blocks and read_document's default "json" return it as content_hash; format "text" leaves it out.
 
 - `read_map({ about?, section?, path? })`: THE NOTEBOOK MAP, read first when a task spans more than one page: one line per page and document in reach (what it says in a line, its headings after §, the pages it links to after → and that link to it after ←, its own date or the day it was last touched), always current (derived from the files on each call). Past a size it is the map of SECTIONS, its open tasks (the soonest due first) and its newest pages, then the entries that best match `about`; `section` zooms into one folder; `path` (a page, a document name or a doc_id) answers that entry and the pages one link away. Open only what its lines point at.
 - `list_documents` — what is in reach for this run. Given `about` (the question in its own words) it ranks every document in reach against it, best first, each imported file with its card: what it holds, read from the file (its pages' own titles, its terms, the pages that are pictures nobody read); use that to choose what to read when a place holds more documents than the task names. Every note is plain Markdown on disk (`plain: true`), Ori's own and a Markdown file Ori did not make (a note dropped into the folder, an Obsidian note) alike: read, search, cite and edit it like any other — `append_block`, `replace_block` and `set_properties` all land in it, and every byte you did not touch stays as it was. Its block ids are kept beside the note: a block you append is called what you called it, a block you replace keeps its id, and an id survives the person editing the words. A note Ori never wrote has no ids kept yet until its first change; there a target can come back `block_not_found` after an edit outside Ori: read again rather than retry.
@@ -173,155 +173,7 @@ WHAT THE DOCUMENT IS MADE OF COMES FROM ONE PLACE. mcp__ori__read_original retur
 
 **A PowerPoint file** (making one, changing its words or its slides): `read_skill` with sections ["slides"] has the envelopes and the vocabulary; a poster, a post or another design, ["design"]. A Word document's STRUCTURE (`edit_source_file` on a `.docx`: a table, a picture, a chart, an equation, a list, a style, the page) and a NEW Word or Excel file: sections ["office"].
 
-**Format the original workbook** (`format_source_cells`) — when the note is the shadow of an `.xlsx` and the ask is the LOOK: declare it, and Ori patches the file itself, losslessly:
-
-```json
-{"ori_notebook_format":"ori-notebook-mcp-proposal-v0","version":0,"intent":{"kind":"format_source_cells","summary":"<one line>","risk_label":"low"},"inputs_read":[],"operations":[{"op":"format_source_cells","target":{"doc_id":"<doc>"},"formatting":{"formats":[{"sheet":"<sheet NAME>","range":"A1:H1","fill":"#1F4E5F","font":{"bold":true,"color":"#FFFFFF"},"border":{"style":"thin","edges":["outline"]},"number_format":"0.0%","align":{"horizontal":"center"}}],"column_widths":[{"sheet":"<sheet NAME>","columns":"A:C","width":18}],"merges":[{"sheet":"<sheet NAME>","range":"A1:C1"}]}}],"claim_support":[{"claim_id":"claim_1","text":"<what look this gives and why>","support_state":"generated","sources":[]}],"idempotency_key":"<unique>"}
-```
-
-This note is the SHADOW of a WORKBOOK, and for its LOOK — fills, fonts, borders, number formats, column widths, merges — you have format_source_cells: DECLARE the formatting and Ori patches the .xlsx itself, losslessly, with the conditional rules, charts, pivots, comments and every other part untouched by construction. NEVER rebuild a workbook with your own tools to format it: the common libraries silently drop conditional formatting, merges, fills and column widths and then report success (measured; it happened to this user). Sheets are named by their TAB NAME exactly; a range field takes several refs separated by spaces ("A2:H2 A4:H4"), so banded rows are ONE entry, never one per row; every formats field except sheet+range is optional and only what you name changes — bold on a cell keeps its size, name and colour; fill "none" clears a fill; border edges "outline" boxes the range, "all" boxes every cell. A merge that would hide a non-empty cell (other than its top-left) is REFUSED — clear or move that value first, or merge elsewhere; the refusal names the cell. Read the workbook first (the shadow shows sheet names and cells; read_original gives the file for your own tools) so your ranges land where the content is: a header band belongs on the header row the FILE has, not the one you assume. Ori answers propose with what the spec touched, and the reviewer sees the workbook rendered before and after; the file changes only on accept, and revert restores it byte for byte. Cell VALUES are not this verb: for content use edit_source_cells (one cell at a time, pinned by what it says now) where this run has it, or the whole-file revision otherwise.
-
-**Change the workbook's content** (`edit_source_cells`) — when the note is the shadow of an `.xlsx` and the ask is a number, a label or a formula: name each cell, pin what it says now, and Ori writes it into the file itself, losslessly:
-
-```json
-{"ori_notebook_format":"ori-notebook-mcp-proposal-v0","version":0,"intent":{"kind":"edit_source_cells","summary":"<one line>","risk_label":"medium"},"inputs_read":[],"operations":[{"op":"edit_source_cells","target":{"doc_id":"<doc>"},"edits":[{"sheet":"<sheet NAME>","cell":"C14","before":"<what that cell says NOW>","after":"<its new content>"}]}],"claim_support":[{"claim_id":"claim_1","text":"<what changed and why>","support_state":"generated","sources":[]}],"idempotency_key":"<unique>"}
-```
-
-This note is the SHADOW of a WORKBOOK, and for its CONTENT you have edit_source_cells: name a cell, say what it holds now, say what it should hold, and Ori writes it into the .xlsx itself — losslessly, with the conditional rules, charts, pivots, comments, merges, widths and every other part untouched by construction, because nothing rebuilds the file. This is the verb for changing a number, a label, or a formula; the LOOK is format_source_cells. Sheets are named by their TAB NAME exactly. `cell` is ONE A1 address ("C14") — there are no ranges here, name each cell. `before` is what that cell says NOW and it is the proof you read the file plus the lock against it moving underneath: "" for an empty cell, and FOR A FORMULA CELL IT IS THE FORMULA ("=SUM(B2:B9)"), never the number the formula last worked out — the workbook shows you a cached result and overwriting a formula because you read it as a literal is the one mistake this anchor exists to stop. `after` follows Excel's own rule with one correction for agents: a leading = is a formula, "" clears the cell, and text that reads as a number becomes a number ONLY WHEN THE NUMBER KEEPS THE WHOLE VALUE — so "1.50" is the number 1.5 and a money column still sums, while "007" and a 20-digit id stay TEXT rather than losing their digits the way typing them into Excel would. A DATE is not parsed: "2026-08-28" is written as text, so if the column holds real dates write the workbook's own serial or a formula (=DATE(2026,8,28)) instead. Up to 500 cells in one proposal. READ THE WORKBOOK FIRST — read_original gives you the file for your own tools — so your addresses land where the content is. Ori answers propose with what the edits touched, the reviewer sees the workbook rendered before and after with every change named as Sheet!Cell, the file changes only on accept, and revert restores it byte for byte. When a mismatch comes back, re-read that cell and retry; do NOT widen the edit or drop it to get past the refusal. Inserting or deleting rows and columns, and adding, renaming, deleting or moving sheets, is NOT this verb: it is edit_source_file's workbook ops, which carry these same cell edits in the same proposal, addressed on the shifted grid; replace_source_file is only for what no op covers.
-
-**Change the workbook's structure** (`edit_source_file`, the workbook ops): when the note is the shadow of an `.xlsx` and the ask inserts, deletes or hides rows or columns, adds, renames, deletes or moves a sheet, or is about a chart, a picture, a filter, a color rule, a dropdown, a comment or headings kept in view: list the ops, in order, and Ori applies them to the file itself, every reference moving with its cells; cell edits and formatting may ride the same proposal on the shifted grid:
-
-```json
-{"ori_notebook_format":"ori-notebook-mcp-proposal-v0","version":0,"intent":{"kind":"edit_source_file","summary":"<one line>","risk_label":"medium"},"inputs_read":[],"operations":[{"op":"edit_source_file","target":{"doc_id":"<doc>"},"ops":[{"op":"insert_rows","sheet":"<sheet NAME>","at":10,"count":2}],"edits":[{"sheet":"<sheet NAME>","cell":"A10","before":"","after":"<the new row's label>"}]}],"claim_support":[{"claim_id":"claim_1","text":"<what changed and why>","support_state":"generated","sources":[]}],"idempotency_key":"<unique>"}
-```
-
-For a WORKBOOK's STRUCTURE (rows, columns, sheets) and what stands around its cells (charts, pictures, filters, color rules, dropdowns, comments, rows kept in view) you have edit_source_file: list the changes as ops and Ori applies them to the .xlsx itself, moving every formula, merge, conditional format, validation, chart range and defined name with its cells as Excel would, and shows the person the result before anything is written. No tools of yours are needed, so it works whatever your sandbox allows; NEVER rebuild a workbook with your own tools to insert a row or draw a chart. Read the workbook first (mcp__ori__read_original) so every sheet name and row number is the file's own. replace_source_file is now ONLY for what no op, cell edit or format covers (a pivot moved, a table resized). Edits to a workbook (.xlsx) file: its rows, columns and sheets, and what stands around the cells (charts, pictures, filters, color rules, dropdowns, comments, rows kept in view), applied by Ori to the package itself, so every part an op does not reach keeps its bytes, and shown for review before anything is written.
-Ops apply IN ORDER, each to the workbook as the ops before it left it: after an insert, address the SHIFTED grid. A sheet is named by its tab name exactly; rows are 1-based numbers; a column is a letter or its 1-based number.
-The same proposal may also carry `edits` (edit_source_cells' cells, [{ sheet, cell, before, after }]) and `formatting` (format_source_cells' spec); both apply AFTER every op, so their addresses and `before` read the shifted workbook (a value that sat in row 10 sits in row 12 after two rows inserted above it).
-The ops from set_sheet_view on all take `sheet`, the tab's name (required), and always run LAST, after every other op and after `edits` and `formatting`: address the finished grid, and a chart, a filter or a list may use cells the same proposal writes.
-The list is all or nothing: one refused op writes nothing, and the refusal names the op and why (a line through a table, an array formula or a pivot; a tab that does not exist; a name taken).
-Ops:
-  insert_rows: Insert rows above row `at`, empty of values and dressed like the row above (Excel's default). Every formula, merge, conditional format, validation, chart range and defined name that reaches below moves down with its cells, as Excel moves them; a range spanning the insert grows. To add a record row like its neighbours, insert with fill_formulas: true, then write its constants with cell edits in the same proposal.
-    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
-    at: integer (a row number from 1) (required). The row the new rows go ABOVE (1-based, as the grid numbers it); to insert below row N, give N+1.
-    count: integer. How many rows (default 1).
-    format: "above" | "below" | "none". Where the new rows take their look from (cell styles, row height): "above" (the default, as Excel inserts), "below", or "none".
-    fill_formulas: boolean. true copies the FORMULAS of the row above into each new row, every reference moved as Excel's Fill Down moves it ($-pinned parts stay); its constants are not copied. Default false.
-  delete_rows: Delete rows `at` through `at + count - 1` and everything in them; rows below move up and every reference follows. A formula that pointed only into the deleted rows becomes #REF!, as in Excel.
-    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
-    at: integer (a row number from 1) (required). The first row deleted (1-based).
-    count: integer. How many rows (default 1).
-  insert_cols: Insert columns left of column `at`, empty of values and dressed like the column on their left; columns to the right move over and every reference follows. fill_formulas: true copies that column's formulas across, as Fill Right does.
-    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
-    at: string | integer (a letter, or a number from 1) (required). The column the new columns go LEFT of: a letter ("D") or its 1-based number; to insert right of column D, give "E".
-    count: integer. How many columns (default 1).
-    format: "left" | "right" | "none". Where the new columns take their look from (cell styles, column width): "left" (the default, as Excel inserts), "right", or "none".
-    fill_formulas: boolean. true copies the FORMULAS of the column on the left into each new column, every reference moved as Excel's Fill Right moves it ($-pinned parts stay); its constants are not copied. Default false.
-  delete_cols: Delete columns starting at `at` and everything in them; columns to the right move left and every reference follows.
-    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
-    at: string | integer (a letter, or a number from 1) (required). The first column deleted: a letter or its 1-based number.
-    count: integer. How many columns (default 1).
-  add_sheet: Add an empty sheet. Fill it in the same proposal with `edits` (cells addressed on the new tab's name).
-    name: string (required). The new tab's name (1 to 31 characters, none of : \ / ? * [ ]).
-    after: string (a tab name). The tab the new one follows (default: the last).
-  rename_sheet: Rename a tab; every formula, defined name, chart and pivot source that names it is respelled.
-    from: string (a tab name) (required). The tab to rename, by its current name.
-    to: string (required). Its new name.
-  delete_sheet: Delete a tab and everything on it; formulas elsewhere that read it become #REF!. A workbook keeps at least one sheet, and a tab holding a table or a pivot is refused.
-    name: string (a tab name) (required). The tab to delete.
-  move_sheet: Move a tab to another position in the tab order.
-    name: string (a tab name) (required). The tab to move.
-    to_index: integer (required). Its position after the move, 0 for first.
-  unmerge: Undo every merge the range touches; the merged value stays in its top-left cell. Merging is format_source_cells' `merges` (or `formatting.merges` here).
-    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
-    range: string (A1 or A1:C3) (required). A cell or range ("B2" or "B2:D4"); every merge it touches is undone.
-  set_sheet_view: Keep a table's headings in view as it scrolls, or hide the gridlines.
-    freeze_rows: integer. How many rows from the top stay in view, 0 for none.
-    freeze_columns: integer. How many columns from the left stay in view, 0 for none.
-    gridlines: boolean. The lines between cells.
-  set_rows: Set how tall rows are, hide them or show them. A column's width is `formatting.column_widths`.
-    at: integer (a row number from 1) (required). The first row.
-    count: integer. How many rows (default 1).
-    height_pt: number. Its height in points; 0 fits it to its text.
-    hidden: boolean. true hides the rows, false shows them.
-  hide_columns: Hide columns, or show them again.
-    at: string | integer (a letter, or a number from 1) (required). The first column.
-    count: integer. How many columns (default 1).
-    hidden: boolean. false shows them again (default true).
-  set_filter: Filter a table as Excel does: the rows that do not match are hidden, none is deleted. One op a column; a column named with neither `show` nor `where` is let go. To sort, write the rows in their new order with `edits`.
-    range: string (A1 or A1:C3). The table with its heading row; omitted: the filter the sheet has.
-    column: string | integer (a letter, or a number from 1). The column to narrow by. Omitted: every row shows, the buttons stay.
-    show: string[]. The values to keep, as the cells show them; "" keeps the empty ones.
-    where: "equal" | "notEqual" | "contains" | "notContains" | "begins" | "ends" | "greaterThan" | "greaterThanOrEqual" | "lessThan" | "lessThanOrEqual" | "between" | "top" | "bottom". Or a question, answered by `value`; top and bottom take how many.
-    value: string | number. What `where` compares with.
-    value2: string | number. The other end of `between`.
-    off: boolean. true takes the whole filter off.
-  add_color_rule: Color cells by what they hold (conditional formatting). It stays true as the values change, so use it instead of coloring cells one by one; it goes over the rules already there.
-    range: string (A1 or A1:C3) (required). The cells it colors.
-    when: "greaterThan" | "greaterThanOrEqual" | "lessThan" | "lessThanOrEqual" | "between" | "equal" | "notEqual" | "containsText" | "notContainsText" | "beginsWith" | "endsWith" | "top" | "bottom" | "formula" | "duplicateValues" | "uniqueValues" | "above" | "below" | "scale" (required). Its question. top and bottom take how many; above and below are the average; formula takes one that answers TRUE, said for the first cell; scale shades from low to high.
-    value: string | number. What it compares with: a number, words, or a formula starting with =.
-    value2: string | number. The other end of `between`.
-    fill: string (#RRGGBB). The cell's color, #RRGGBB.
-    color: string (#RRGGBB). The text's color, #RRGGBB.
-    bold: boolean. Bold text.
-    colors: string[] (#RRGGBB). scale only: two or three colors, lowest first.
-  clear_color_rules: Take color rules off a range. A rule that reaches past it keeps the rest.
-    range: string (A1 or A1:C3). Where; omitted: the whole sheet.
-  set_validation: Give cells a dropdown, or a limit on what may be typed. What they already hold is left as it is.
-    range: string (A1 or A1:C3) (required). The cells.
-    takes: "list" | "whole" | "decimal" | "date" | "textLength" | "anything" (required). list is a dropdown; anything takes the limit off.
-    choices: string[]. list: the choices, 255 characters in all, none with a comma.
-    source: string. list: or the range that holds them ("Lists!A2:A9").
-    min: string | number. The smallest allowed; a date as YYYY-MM-DD.
-    max: string | number. The largest allowed.
-    message: string. What it says when it refuses.
-  set_comment: Put a comment on a cell, change it, or take it off.
-    cell: string (A1) (required). The cell, "B4".
-    text: string (required). What it says; empty takes the comment off.
-    author: string. Whose it is.
-  add_chart: Draw a table as a real Excel chart that follows its cells. Leave rows of totals out of `range`. Put it on empty cells.
-    range: string (A1:C9 or Sheet!A1:C9) (required). The table it draws, headings and names included ("A1:C13", or "Data!A1:C13" from another sheet).
-    kind: "column" | "bar" | "line" | "area" | "pie" | "doughnut" | "scatter" (required). What it is.
-    stacked: "stacked" | "percent". column, bar and area: on top of each other, or as shares of 100%.
-    series: "columns" | "rows". rows turns it: each row a series (default: Excel's own guess).
-    at: string (A1). The cell under its top left corner (default: right of the table).
-    width_px: integer. Default 480.
-    height_px: integer. Default 288.
-    title: string. The words over the chart; empty takes them off.
-    x_title: string. The words under the horizontal axis; empty takes them off.
-    y_title: string. The words beside the vertical axis; empty takes them off.
-    legend: "none" | "right" | "bottom" | "left" | "top". Where its legend stands.
-    labels: boolean. Write each value on the chart.
-    gridlines: boolean. The lines behind it.
-    colors: string[] (#RRGGBB). One color a series, or a slice in a pie, as #RRGGBB.
-    alt: string. What it shows, for a person who cannot see it.
-  change_chart: Change a chart that is there; what you leave out stays as it is.
-    chart: string | integer (required). Its title, or its number on the sheet from 1, as read_original lists them.
-    range: string (A1:C9 or Sheet!A1:C9). Another table to draw.
-    kind: "column" | "bar" | "line" | "area" | "pie" | "doughnut" | "scatter". Another kind, with the same numbers.
-    stacked: "none" | "stacked" | "percent". As in add_chart.
-    series: "columns" | "rows". With `range`: as in add_chart.
-    at: string (A1). The cell to move it to.
-    width_px: integer. Its width.
-    height_px: integer. Its height.
-    title: string. The words over the chart; empty takes them off.
-    x_title: string. The words under the horizontal axis; empty takes them off.
-    y_title: string. The words beside the vertical axis; empty takes them off.
-    legend: "none" | "right" | "bottom" | "left" | "top". Where its legend stands.
-    labels: boolean. Write each value on the chart.
-    gridlines: boolean. The lines behind it.
-    colors: string[] (#RRGGBB). One color a series, or a slice in a pie, as #RRGGBB.
-    alt: string. What it shows, for a person who cannot see it.
-    title, x_title, y_title, legend, labels, gridlines, colors, alt: as in add_chart.
-  delete_chart: Take a chart off the sheet; its cells stay.
-    chart: string | integer (required). Its title, or its number on the sheet from 1.
-  add_sheet_picture: Put a picture of the notebook on a sheet.
-    path: string (required). A PNG, JPEG or GIF of the notebook, by its path there.
-    at: string (A1) (required). The cell under its top left corner.
-    width_px: integer. Default: its own, up to 640. The height follows.
-    alt: string. What it shows.
-  delete_sheet_picture: Take a picture off the sheet.
-    picture: string | integer (required). Its alt text, or its number on the sheet from 1.
+**An Excel file** (its look, its cells, its rows and tabs, a table, a pivot, a chart, how it prints): `read_skill` with sections ["workbook"] has the envelopes of `format_source_cells`, `edit_source_cells` and `edit_source_file`.
 
 **Revise the whole original file** (`replace_source_file`) — for a docx, xlsx or pptx shadow, when the change is structural and no declarative verb above covers it (for a Word document or a workbook, only what no `edit_source_file` op covers): copy the original, edit the copy with your own tools, propose the copy:
 
@@ -694,6 +546,47 @@ Ops:
     at: { paragraph, quote } (required). The numbered item to count from; the items of its list after it follow.
     start: integer. The number it gets.
     continue: boolean. true: count on from the numbered list before it.
+  insert_shape: Insert a shape on a line of its own. set_shape colors it.
+    at: { paragraph, quote } (required). The paragraph the shape goes next to.
+    position: 'after' | 'before'. 'after' (default) or 'before' the anchor paragraph.
+    kind: 'rect' | 'roundRect' | 'ellipse' | 'triangle' | 'diamond' | 'hexagon' | 'star5' | 'heart' | 'rightArrow' | 'leftArrow' | 'upArrow' | 'downArrow' | 'leftRightArrow' | 'chevron' | 'wedgeRoundRectCallout' | 'line' | 'arrow' (required). Which shape.
+    text: string. Words inside it (not in a line or an arrow line).
+    width_pt: number. Omitted: its usual size.
+    height_pt: number. Omitted: its usual size.
+  insert_date: Insert a date that always says today's. A date that must stay is plain text.
+    at: { paragraph, quote } (required). The paragraph the date goes in.
+    quote: string. Put it right after these words. Omitted: at the end of the paragraph.
+    picture: string (required). How it is written, in Word's letters: 'd MMMM yyyy', 'MM/dd/yyyy'.
+    language: string. The language of its month, as 'en-US' or 'es-AR'.
+  set_drop_cap: Make the first letter of a paragraph big, as in a magazine.
+    at: { paragraph, quote } (required). The paragraph whose first letter it is.
+    style: 'drop' | 'margin' | 'none' (required). 'drop' in its words, 'margin' beside them, 'none' back in its line.
+    lines: integer. How many lines tall; 3 when omitted.
+  set_checklist: Give lines a box a person can tick, or tick it.
+    at: { paragraph, quote } (required). The first line.
+    through: { paragraph, quote }. The last line, when it is several.
+    state: 'unticked' | 'ticked' | 'none' (required). 'none' takes the boxes off.
+  sort: Put lines, a list or the rows of a table in order: numbers, dates and words each as such.
+    at: { paragraph, quote } (required). The first line; any line of a list for the whole list; or a cell of the column a table is sorted by.
+    through: { paragraph, quote }. The last line, when they are plain lines.
+    descending: boolean. Largest or last first.
+    header: boolean. Whether the first row of a table names its columns and stays. Omitted: read from the table.
+  set_caps: Draw words in small capitals or in all capitals.
+    at: { paragraph, quote } (required). The paragraph holding the words.
+    quote: string. The exact words. Omitted: the whole paragraph.
+    caps: 'small' | 'all' | 'none' (required). The letters stay as typed; only how they are drawn changes.
+  set_bookmark: Name a place in the document, for link_to_bookmark.
+    at: { paragraph, quote } (required). The paragraph it names.
+    name: string (required). Letters, digits and _, starting with a letter; other signs become _.
+  link_to_bookmark: Link words to a place in the same document.
+    at: { paragraph, quote } (required). The paragraph holding the words to link.
+    quote: string (required). The exact words that become the link.
+    name: string (required). A bookmark of the file, or one an earlier op of the list makes.
+  set_page_look: Set the border and the paper's color of every page.
+    border: 'single' | 'double' | 'dashed' | 'dotted' | 'none'. The line around every page.
+    border_pt: number. How thick, in points.
+    border_color: color. '#RRGGBB'.
+    color: highlight. The paper's color as '#RRGGBB', or null for white.
   insert_paragraph: Insert a new paragraph of text after (or before) a paragraph, optionally styled.
     at: { paragraph, quote } (required). The paragraph the new one goes next to.
     position: 'after' | 'before'. 'after' (default) or 'before' the anchor paragraph.
@@ -749,6 +642,230 @@ FACTS. What the person's pages hold is used exactly as they say it. When neither
 Exact envelope: {"ori_notebook_format":"ori-notebook-mcp-proposal-v0","version":0,"intent":{"kind":"create_office_file","summary":"<one plain sentence about the workbook>","risk_label":"low"},"inputs_read":[],"operations":[{"op":"create_office_file","format":"xlsx","workbook":{"title":"…","brief":{"who":"…","asks":["…"],"changes":["…"]},"palette":{…},"fonts":{…},"styles":{…},"sheets":[…]}}],"idempotency_key":"<any unique text>"} ("target":{"doc_id"} is optional: the file lands beside that page.) office_needs_work means Ori made the file and something in it does not work: each problem says what to do. Fix those and propose the WHOLE file again with a new idempotency_key. The answer shows you its sheets drawn: look, and send again what needs it.
 
 From outside Ori the same goes to `save_page` as `word` or `workbook` (`ori save --word`, `--workbook`), and the file is made at once: `page_forms` with `kind: "word"` or `"excel"`.
+
+## Changing an Excel file
+
+**Format the original workbook** (`format_source_cells`) — when the note is the shadow of an `.xlsx` and the ask is the LOOK: declare it, and Ori patches the file itself, losslessly:
+
+```json
+{"ori_notebook_format":"ori-notebook-mcp-proposal-v0","version":0,"intent":{"kind":"format_source_cells","summary":"<one line>","risk_label":"low"},"inputs_read":[],"operations":[{"op":"format_source_cells","target":{"doc_id":"<doc>"},"formatting":{"formats":[{"sheet":"<sheet NAME>","range":"A1:H1","fill":"#1F4E5F","font":{"bold":true,"color":"#FFFFFF"},"border":{"style":"thin","edges":["outline"]},"number_format":"0.0%","align":{"horizontal":"center"}}],"column_widths":[{"sheet":"<sheet NAME>","columns":"A:C","width":18}],"merges":[{"sheet":"<sheet NAME>","range":"A1:C1"}]}}],"claim_support":[{"claim_id":"claim_1","text":"<what look this gives and why>","support_state":"generated","sources":[]}],"idempotency_key":"<unique>"}
+```
+
+This note is the SHADOW of a WORKBOOK, and for its LOOK — fills, fonts, borders, number formats, column widths, merges — you have format_source_cells: DECLARE the formatting and Ori patches the .xlsx itself, losslessly, with the conditional rules, charts, pivots, comments and every other part untouched by construction. NEVER rebuild a workbook with your own tools to format it: the common libraries silently drop conditional formatting, merges, fills and column widths and then report success (measured; it happened to this user). Sheets are named by their TAB NAME exactly; a range field takes several refs separated by spaces ("A2:H2 A4:H4"), so banded rows are ONE entry, never one per row; every formats field except sheet+range is optional and only what you name changes — bold on a cell keeps its size, name and colour; fill "none" clears a fill; border edges "outline" boxes the range, "all" boxes every cell. A merge that would hide a non-empty cell (other than its top-left) is REFUSED — clear or move that value first, or merge elsewhere; the refusal names the cell. Read the workbook first (the shadow shows sheet names and cells; read_original gives the file for your own tools) so your ranges land where the content is: a header band belongs on the header row the FILE has, not the one you assume. Ori answers propose with what the spec touched, and the reviewer sees the workbook rendered before and after; the file changes only on accept, and revert restores it byte for byte. Cell VALUES are not this verb: for content use edit_source_cells (one cell at a time, pinned by what it says now) where this run has it, or the whole-file revision otherwise.
+
+**Change the workbook's content** (`edit_source_cells`) — when the note is the shadow of an `.xlsx` and the ask is a number, a label or a formula: name each cell, pin what it says now, and Ori writes it into the file itself, losslessly:
+
+```json
+{"ori_notebook_format":"ori-notebook-mcp-proposal-v0","version":0,"intent":{"kind":"edit_source_cells","summary":"<one line>","risk_label":"medium"},"inputs_read":[],"operations":[{"op":"edit_source_cells","target":{"doc_id":"<doc>"},"edits":[{"sheet":"<sheet NAME>","cell":"C14","before":"<what that cell says NOW>","after":"<its new content>"}]}],"claim_support":[{"claim_id":"claim_1","text":"<what changed and why>","support_state":"generated","sources":[]}],"idempotency_key":"<unique>"}
+```
+
+This note is the SHADOW of a WORKBOOK, and for its CONTENT you have edit_source_cells: name a cell, say what it holds now, say what it should hold, and Ori writes it into the .xlsx itself — losslessly, with the conditional rules, charts, pivots, comments, merges, widths and every other part untouched by construction, because nothing rebuilds the file. This is the verb for changing a number, a label, or a formula; the LOOK is format_source_cells. Sheets are named by their TAB NAME exactly. `cell` is ONE A1 address ("C14") — there are no ranges here, name each cell. `before` is what that cell says NOW and it is the proof you read the file plus the lock against it moving underneath: "" for an empty cell, and FOR A FORMULA CELL IT IS THE FORMULA ("=SUM(B2:B9)"), never the number the formula last worked out — the workbook shows you a cached result and overwriting a formula because you read it as a literal is the one mistake this anchor exists to stop. `after` follows Excel's own rule with one correction for agents: a leading = is a formula, "" clears the cell, and text that reads as a number becomes a number ONLY WHEN THE NUMBER KEEPS THE WHOLE VALUE — so "1.50" is the number 1.5 and a money column still sums, while "007" and a 20-digit id stay TEXT rather than losing their digits the way typing them into Excel would. A DATE is not parsed: "2026-08-28" is written as text, so if the column holds real dates write the workbook's own serial or a formula (=DATE(2026,8,28)) instead. Up to 500 cells in one proposal. READ THE WORKBOOK FIRST — read_original gives you the file for your own tools — so your addresses land where the content is. Ori answers propose with what the edits touched, the reviewer sees the workbook rendered before and after with every change named as Sheet!Cell, the file changes only on accept, and revert restores it byte for byte. When a mismatch comes back, re-read that cell and retry; do NOT widen the edit or drop it to get past the refusal. Inserting or deleting rows and columns, and adding, renaming, deleting or moving sheets, is NOT this verb: it is edit_source_file's workbook ops, which carry these same cell edits in the same proposal, addressed on the shifted grid; replace_source_file is only for what no op covers.
+
+**Change the workbook's structure** (`edit_source_file`, the workbook ops): when the note is the shadow of an `.xlsx` and the ask inserts, deletes or hides rows or columns, adds, renames, deletes or moves a sheet, or is about a chart, a picture, a filter, a color rule, a dropdown, a comment or headings kept in view: list the ops, in order, and Ori applies them to the file itself, every reference moving with its cells; cell edits and formatting may ride the same proposal on the shifted grid:
+
+```json
+{"ori_notebook_format":"ori-notebook-mcp-proposal-v0","version":0,"intent":{"kind":"edit_source_file","summary":"<one line>","risk_label":"medium"},"inputs_read":[],"operations":[{"op":"edit_source_file","target":{"doc_id":"<doc>"},"ops":[{"op":"insert_rows","sheet":"<sheet NAME>","at":10,"count":2}],"edits":[{"sheet":"<sheet NAME>","cell":"A10","before":"","after":"<the new row's label>"}]}],"claim_support":[{"claim_id":"claim_1","text":"<what changed and why>","support_state":"generated","sources":[]}],"idempotency_key":"<unique>"}
+```
+
+For a WORKBOOK's STRUCTURE (rows, columns, sheets) and what stands around its cells (tables, charts, pictures, filters, color rules, dropdowns, comments, rows kept in view) you have edit_source_file: list the changes as ops and Ori applies them to the .xlsx itself, moving every formula, merge, conditional format, validation, chart range and defined name with its cells as Excel would, and shows the person the result before anything is written. No tools of yours are needed, so it works whatever your sandbox allows; NEVER rebuild a workbook with your own tools to insert a row or draw a chart. Read the workbook first (mcp__ori__read_original) so every sheet name and row number is the file's own. replace_source_file is now ONLY for what no op, cell edit or format covers (a pivot table moved). Edits to a workbook (.xlsx) file: its rows, columns and sheets, and what stands around the cells (tables, charts, pictures, filters, color rules, dropdowns, comments, rows kept in view), applied by Ori to the package itself, so every part an op does not reach keeps its bytes, and shown for review before anything is written.
+Ops apply IN ORDER, each to the workbook as the ops before it left it: after an insert, address the SHIFTED grid. A sheet is named by its tab name exactly; rows are 1-based numbers; a column is a letter or its 1-based number.
+The same proposal may also carry `edits` (edit_source_cells' cells, [{ sheet, cell, before, after }]) and `formatting` (format_source_cells' spec); both apply AFTER every op, so their addresses and `before` read the shifted workbook (a value that sat in row 10 sits in row 12 after two rows inserted above it).
+The ops from set_sheet_view on all take `sheet`, the tab's name (required), and always run LAST, after every other op and after `edits` and `formatting`: address the finished grid, and a chart, a filter or a list may use cells the same proposal writes.
+The list is all or nothing: one refused op writes nothing, and the refusal names the op and why (a table's heading row alone, a line through an array formula or a pivot; a tab that does not exist; a name taken).
+Ops:
+  insert_rows: Insert rows above row `at`, empty of values and dressed like the row above (Excel's default). Every formula, merge, conditional format, validation, chart range and defined name that reaches below moves down with its cells, as Excel moves them; a range spanning the insert grows. To add a record row like its neighbours, insert with fill_formulas: true, then write its constants with cell edits in the same proposal.
+    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
+    at: integer (a row number from 1) (required). The row the new rows go ABOVE (1-based, as the grid numbers it); to insert below row N, give N+1.
+    count: integer. How many rows (default 1).
+    format: "above" | "below" | "none". Where the new rows take their look from (cell styles, row height): "above" (the default, as Excel inserts), "below", or "none".
+    fill_formulas: boolean. true copies the FORMULAS of the row above into each new row, every reference moved as Excel's Fill Down moves it ($-pinned parts stay); its constants are not copied. Default false.
+  delete_rows: Delete rows `at` through `at + count - 1` and everything in them; rows below move up and every reference follows. A formula that pointed only into the deleted rows becomes #REF!, as in Excel.
+    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
+    at: integer (a row number from 1) (required). The first row deleted (1-based).
+    count: integer. How many rows (default 1).
+  insert_cols: Insert columns left of column `at`, empty of values and dressed like the column on their left; columns to the right move over and every reference follows. fill_formulas: true copies that column's formulas across, as Fill Right does.
+    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
+    at: string | integer (a letter, or a number from 1) (required). The column the new columns go LEFT of: a letter ("D") or its 1-based number; to insert right of column D, give "E".
+    count: integer. How many columns (default 1).
+    format: "left" | "right" | "none". Where the new columns take their look from (cell styles, column width): "left" (the default, as Excel inserts), "right", or "none".
+    fill_formulas: boolean. true copies the FORMULAS of the column on the left into each new column, every reference moved as Excel's Fill Right moves it ($-pinned parts stay); its constants are not copied. Default false.
+  delete_cols: Delete columns starting at `at` and everything in them; columns to the right move left and every reference follows.
+    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
+    at: string | integer (a letter, or a number from 1) (required). The first column deleted: a letter or its 1-based number.
+    count: integer. How many columns (default 1).
+  add_sheet: Add an empty sheet. Fill it in the same proposal with `edits` (cells addressed on the new tab's name).
+    name: string (required). The new tab's name (1 to 31 characters, none of : \ / ? * [ ]).
+    after: string (a tab name). The tab the new one follows (default: the last).
+  rename_sheet: Rename a tab; every formula, defined name, chart and pivot source that names it is respelled.
+    from: string (a tab name) (required). The tab to rename, by its current name.
+    to: string (required). Its new name.
+  delete_sheet: Delete a tab and everything on it; formulas elsewhere that read it become #REF!. A workbook keeps at least one sheet, and a tab holding a pivot table is refused.
+    name: string (a tab name) (required). The tab to delete.
+  move_sheet: Move a tab to another position in the tab order.
+    name: string (a tab name) (required). The tab to move.
+    to_index: integer (required). Its position after the move, 0 for first.
+  unmerge: Undo every merge the range touches; the merged value stays in its top-left cell. Merging is format_source_cells' `merges` (or `formatting.merges` here).
+    sheet: string (a tab name) (required). The sheet, by its tab name exactly.
+    range: string (A1 or A1:C3) (required). A cell or range ("B2" or "B2:D4"); every merge it touches is undone.
+  set_sheet_view: Keep a table's headings in view as it scrolls, hide the gridlines, or hide a whole sheet.
+    freeze_rows: integer. How many rows from the top stay in view, 0 for none.
+    freeze_columns: integer. How many columns from the left stay in view, 0 for none.
+    gridlines: boolean. The lines between cells.
+    right_to_left: boolean. Column A at the right, for a sheet in Arabic or Hebrew.
+    hidden: boolean. Hide the sheet's tab, or show a hidden one. Formulas still read it.
+  set_print: How a sheet comes out on paper or as a PDF. A table wider than a page reads best with `landscape` and `fit`: "columns", and a long one with `repeat_rows`.
+    paper: "Letter" | "Legal" | "Tabloid" | "A3" | "A4" | "A5". The paper.
+    landscape: boolean. true turns the page on its side.
+    fit: "columns" | "rows" | "page" | "none". Shrink it: columns puts every column on one page across, rows every row on one page, page everything on one.
+    scale: integer. Its size in percent, instead of `fit`.
+    margins: "normal" | "wide" | "narrow". The white around it.
+    repeat_rows: integer. How many rows from the top every page repeats: the headings of a long table. 0 for none.
+    area: string. The only cells printed ("A1:F40"); empty for the whole sheet.
+    header: string. The words at the top of each page. {page}, {pages}, {date}, {file} and {sheet} are filled in; empty for none.
+    footer: string. The same at the foot.
+    gridlines: boolean. Print the lines between cells.
+    centered: boolean. Centered across the page.
+    break_before: string[]. The rows a new page starts at ("25", "60"); [] for none.
+  set_rows: Set how tall rows are, hide them or show them. A column's width is `formatting.column_widths`.
+    at: integer (a row number from 1) (required). The first row.
+    count: integer. How many rows (default 1).
+    height_pt: number. Its height in points; 0 fits it to its text.
+    hidden: boolean. true hides the rows, false shows them.
+  hide_columns: Hide columns, or show them again.
+    at: string | integer (a letter, or a number from 1) (required). The first column.
+    count: integer. How many columns (default 1).
+    hidden: boolean. false shows them again (default true).
+  set_filter: Filter a table as Excel does: the rows that do not match are hidden, none is deleted. One op a column; a column named with neither `show` nor `where` is let go. To sort, write the rows in their new order with `edits`.
+    range: string (A1 or A1:C3). The table with its heading row; omitted: the filter the sheet has.
+    column: string | integer (a letter, or a number from 1). The column to narrow by. Omitted: every row shows, the buttons stay.
+    show: string[]. The values to keep, as the cells show them; "" keeps the empty ones.
+    where: "equal" | "notEqual" | "contains" | "notContains" | "begins" | "ends" | "greaterThan" | "greaterThanOrEqual" | "lessThan" | "lessThanOrEqual" | "between" | "top" | "bottom". Or a question, answered by `value`; top and bottom take how many.
+    value: string | number. What `where` compares with.
+    value2: string | number. The other end of `between`.
+    off: boolean. true takes the whole filter off.
+  add_sheet_table: Make cells a real Excel table: a look, filter buttons, and rows added under it join it. Default style "Medium 2". An empty or repeated heading gets a name of its own.
+    range: string (A1 or A1:C3) (required). The cells, heading row included, totals not.
+    name: string. What formulas call it, no spaces (default: Table1, the next free).
+    style: string. One of Excel's: "Light 1" to "Light 21", "Medium 1" to "Medium 28", "Dark 1" to "Dark 11"; empty for none.
+    stripes: boolean. Every other row shaded.
+    column_stripes: boolean. Every other column shaded.
+    first_column: boolean. The first column stands out.
+    last_column: boolean. The last column stands out.
+    total_row: boolean. A row of totals under it, on an empty row; false takes it off.
+    totals: string[]. What it adds up, a column each: "Price: sum" (sum, average, count, max, min, none). Default: the last column of numbers, summed.
+  change_sheet_table: Change a table that is there; what you leave out stays as it is. Its filter is `set_filter` with a cell of it as `range`.
+    table: string | integer (required). Its name, or its number on the sheet from 1, as read_original lists them.
+    name: string. A new name; formulas that name it follow.
+    range: string (A1 or A1:C3). The cells it covers from now on; its heading row stays.
+    style: string. One of Excel's: "Light 1" to "Light 21", "Medium 1" to "Medium 28", "Dark 1" to "Dark 11"; empty for none.
+    stripes: boolean. Every other row shaded.
+    column_stripes: boolean. Every other column shaded.
+    first_column: boolean. The first column stands out.
+    last_column: boolean. The last column stands out.
+    total_row: boolean. A row of totals under it, on an empty row; false takes it off.
+    totals: string[]. What it adds up, a column each: "Price: sum" (sum, average, count, max, min, none). Default: the last column of numbers, summed.
+    style, stripes, column_stripes, first_column, last_column, total_row, totals: as in add_sheet_table.
+  remove_sheet_table: Make a table plain cells again. What they hold stays, and formulas that named it name its cells.
+    table: string | integer (required). Its name, or its number on the sheet from 1.
+  add_color_rule: Color cells by what they hold (conditional formatting). It stays true as the values change, so use it instead of coloring cells one by one; it goes over the rules already there.
+    range: string (A1 or A1:C3) (required). The cells it colors.
+    when: "greaterThan" | "greaterThanOrEqual" | "lessThan" | "lessThanOrEqual" | "between" | "equal" | "notEqual" | "containsText" | "notContainsText" | "beginsWith" | "endsWith" | "top" | "bottom" | "formula" | "duplicateValues" | "uniqueValues" | "above" | "below" | "scale" (required). Its question. top and bottom take how many; above and below are the average; formula takes one that answers TRUE, said for the first cell; scale shades from low to high.
+    value: string | number. What it compares with: a number, words, or a formula starting with =.
+    value2: string | number. The other end of `between`.
+    fill: string (#RRGGBB). The cell's color, #RRGGBB.
+    color: string (#RRGGBB). The text's color, #RRGGBB.
+    bold: boolean. Bold text.
+    colors: string[] (#RRGGBB). scale only: two or three colors, lowest first.
+  clear_color_rules: Take color rules off a range. A rule that reaches past it keeps the rest.
+    range: string (A1 or A1:C3). Where; omitted: the whole sheet.
+  set_validation: Give cells a dropdown, or a limit on what may be typed. What they already hold is left as it is.
+    range: string (A1 or A1:C3) (required). The cells.
+    takes: "list" | "whole" | "decimal" | "date" | "textLength" | "anything" (required). list is a dropdown; anything takes the limit off.
+    choices: string[]. list: the choices, 255 characters in all, none with a comma.
+    source: string. list: or the range that holds them ("Lists!A2:A9").
+    min: string | number. The smallest allowed; a date as YYYY-MM-DD.
+    max: string | number. The largest allowed.
+    message: string. What it says when it refuses.
+  set_comment: Put a comment on a cell, change it, answer a conversation, or take it off.
+    cell: string (A1) (required). The cell, "B4".
+    text: string. What it says; empty takes the comment off. On a conversation of Excel's it is added as a reply.
+    author: string. Whose it is.
+    resolved: boolean. Close a conversation of Excel's, or open it again.
+  add_chart: Draw a table as a real Excel chart that follows its cells. Leave rows of totals out of `range`. Put it on empty cells.
+    range: string (A1:C9 or Sheet!A1:C9) (required). The table it draws, headings and names included ("A1:C13", or "Data!A1:C13" from another sheet).
+    kind: "column" | "bar" | "line" | "area" | "pie" | "doughnut" | "scatter" | "combo" | "radar" (required). What it is. combo is columns with the last series as a line, on its own axis when its numbers are of another size.
+    stacked: "stacked" | "percent". column, bar and area: on top of each other, or as shares of 100%.
+    series: "columns" | "rows". rows turns it: each row a series (default: Excel's own guess).
+    at: string (A1). The cell under its top left corner (default: right of the table).
+    width_px: integer. Default 480.
+    height_px: integer. Default 288.
+    title: string. The words over the chart; empty takes them off.
+    x_title: string. The words under the horizontal axis; empty takes them off.
+    y_title: string. The words beside the vertical axis; empty takes them off.
+    right_title: string. The words beside the right axis, where one is used; empty takes them off.
+    lines: string[]. The series drawn as lines over the columns of the others, by heading; [] for none.
+    right_axis: string[]. The series on an axis of their own at the right (a percentage beside amounts), by heading; [] for none.
+    legend: "none" | "right" | "bottom" | "left" | "top". Where its legend stands.
+    labels: boolean. Write each value on the chart.
+    gridlines: boolean. The lines behind it.
+    colors: string[] (#RRGGBB). One color a series, or a slice in a pie, as #RRGGBB.
+    alt: string. What it shows, for a person who cannot see it.
+  change_chart: Change a chart that is there; what you leave out stays as it is.
+    chart: string | integer (required). Its title, or its number on the sheet from 1, as read_original lists them.
+    range: string (A1:C9 or Sheet!A1:C9). Another table to draw.
+    kind: "column" | "bar" | "line" | "area" | "pie" | "doughnut" | "scatter" | "combo" | "radar". Another kind, with the same numbers.
+    stacked: "none" | "stacked" | "percent". As in add_chart.
+    series: "columns" | "rows". With `range`: as in add_chart.
+    at: string (A1). The cell to move it to.
+    width_px: integer. Its width.
+    height_px: integer. Its height.
+    title: string. The words over the chart; empty takes them off.
+    x_title: string. The words under the horizontal axis; empty takes them off.
+    y_title: string. The words beside the vertical axis; empty takes them off.
+    right_title: string. The words beside the right axis, where one is used; empty takes them off.
+    lines: string[]. The series drawn as lines over the columns of the others, by heading; [] for none.
+    right_axis: string[]. The series on an axis of their own at the right (a percentage beside amounts), by heading; [] for none.
+    legend: "none" | "right" | "bottom" | "left" | "top". Where its legend stands.
+    labels: boolean. Write each value on the chart.
+    gridlines: boolean. The lines behind it.
+    colors: string[] (#RRGGBB). One color a series, or a slice in a pie, as #RRGGBB.
+    alt: string. What it shows, for a person who cannot see it.
+    title, x_title, y_title, right_title, lines, right_axis, legend, labels, gridlines, colors, alt: as in add_chart.
+  delete_chart: Take a chart off the sheet; its cells stay.
+    chart: string | integer (required). Its title, or its number on the sheet from 1.
+  add_pivot: Sum a long list up by what its rows have in common: a real Excel pivot table, worked out here and again by Excel as it opens. It needs a clear area and grows with its facts, so give it a sheet of its own.
+    source: string (required). The facts: a range with its headings, "Sales!A1:E200", or a table by name. Every column needs a heading.
+    at: string (A1). Its top left cell. Default: A3 of an empty sheet (make one with add_sheet).
+    name: string. What to call it.
+    rows: string[]. What goes down the side, by heading, outer first. A column of days takes a period: "Date by month" (year, quarter, month). [] for none.
+    columns: string[]. The same, across the top.
+    values: string[]. What is worked out: "Amount" (added up; words are counted), "average of Units", "count of Order", "max of ..", "min of ..", and as a share "Amount % of total" (or % of row, % of column).
+    filters: string[]. What it leaves out: "Region: North, South" keeps those two; "Region" alone puts the filter there with everything in.
+    largest_first: boolean. The rows with the largest first value on top; false for A to Z.
+    layout: "compact" | "tabular". compact (the default) puts several row fields in one column, tabular gives each its own.
+    subtotals: boolean. A total for each outer group.
+    grand_totals: "both" | "rows" | "columns" | "none". rows: the column at the right that totals each row; columns: the row at the foot.
+  change_pivot: Change what a pivot table shows. What is not given stays; with nothing given it is worked out again from its source.
+    pivot: string | integer (required). Its name, or its number on the sheet from 1.
+    source: string. Other cells to read, as in add_pivot.
+    rows: string[]. What goes down the side, by heading, outer first. A column of days takes a period: "Date by month" (year, quarter, month). [] for none.
+    columns: string[]. The same, across the top.
+    values: string[]. What is worked out: "Amount" (added up; words are counted), "average of Units", "count of Order", "max of ..", "min of ..", and as a share "Amount % of total" (or % of row, % of column).
+    filters: string[]. What it leaves out: "Region: North, South" keeps those two; "Region" alone puts the filter there with everything in.
+    largest_first: boolean. The rows with the largest first value on top; false for A to Z.
+    layout: "compact" | "tabular". compact (the default) puts several row fields in one column, tabular gives each its own.
+    subtotals: boolean. A total for each outer group.
+    grand_totals: "both" | "rows" | "columns" | "none". rows: the column at the right that totals each row; columns: the row at the foot.
+    rows, columns, values, filters, largest_first, layout, subtotals, grand_totals: as in add_pivot.
+  delete_pivot: Take a pivot table off with its cells; the facts it was made from stay.
+    pivot: string | integer (required). Its name, or its number on the sheet from 1.
+  add_sheet_picture: Put a picture of the notebook on a sheet.
+    path: string (required). A PNG, JPEG or GIF of the notebook, by its path there.
+    at: string (A1) (required). The cell under its top left corner.
+    width_px: integer. Default: its own, up to 640. The height follows.
+    alt: string. What it shows.
+  delete_sheet_picture: Take a picture off the sheet.
+    picture: string | integer (required). Its alt text, or its number on the sheet from 1.
 
 ## When you have a shell instead of tools
 
@@ -958,9 +1075,9 @@ properties_hash_mismatch means the note's properties changed since you read them
 
 source_paragraph_mismatch or source_paragraph_missing means the document does not say what your edit's before claims (or has no such index) — re-read the original and retry with its current text; source_file_changed means the file was saved between propose and accept — the proposal is dead, re-read and propose again; source_kind_unsupported means only a Word document (paragraphs) or a deck (text boxes) takes this verb; not_a_source means the doc_id is an ordinary note, not a shadow of an imported file; original_missing means the file the shadow names is no longer beside it; source_edit_control_characters means an after held a tab or newline — a paragraph is one line of prose.
 
-If an edit_source_file proposal is refused, nothing was written, and the code says why: not_a_list / empty / bad_op / unknown_op / unknown_field / missing_field / bad_field / bad_anchor / nothing_to_set means the op list is malformed; the message names the op (by index) and the field: fix that op against the shapes above and propose again; anchor_mismatch means an `at` does not quote its paragraph (or names one past the end); the message quotes what that paragraph really says: re-read the original and retry with its index and whole current text; anchor_ambiguous / anchor_gone means that paragraph cannot be pinned in the document unambiguously (one of several identical lines), or an earlier op in the list removed it: anchor on a nearby paragraph with distinct text, or split the work into two proposals; quote_not_found / quote_ambiguous means the words to link, format or replace are not in that paragraph exactly once: quote more of the paragraph, exactly as the file spells it; engine_refused means the editor's engine refused the change, and the message gives its reason (a style the document does not define, a list level it has no format for): change that op to something the document supports, or leave it out; not_in_a_table means the paragraph an `at` or a `through` quotes is not in a cell of that table: quote a paragraph inside the cell you mean; no_picture means that paragraph holds no picture of that number: find the paragraph that does in the original; no_chart / no_shape / not_in_a_list / no_list_before means the paragraph an `at` quotes holds no chart, no box or no numbered item, or no numbered list stands before it: find the paragraph that does in the original; bad_equation means the LaTeX does not read as an equation: fix it (no $ signs, no document commands) and propose again; no_contents / no_headings means there is no contents list to remove, or no heading to make one from: style the headings with set_style first; word_picture_outside_vault / picture_unreadable means insert_picture reads only a picture inside the vault, by its vault-relative path as the vault lists it: put the picture in the vault (or name the one already there) and retry; word_picture_format / picture_format means insert_picture takes a PNG, JPEG or GIF: convert the picture or pick another; word_engine_missing / ORI_WORD_ENGINE_MISSING / no_engine means this install cannot load the Word engine, so no structural edit can be applied here: say so, and fall back to edit_source_paragraphs for wording, or replace_source_file (your own tools on a copy) for structure; not_a_document / save_failed means the engine could not open or write this file: it is not a Word document it can edit; use replace_source_file with your own tools; revision_no_change means the ops change nothing in the file (the list is already bulleted, the style already applied): check what the document already says before proposing.
+If an edit_source_file proposal is refused, nothing was written, and the code says why: not_a_list / empty / bad_op / unknown_op / unknown_field / missing_field / bad_field / bad_anchor / nothing_to_set means the op list is malformed; the message names the op (by index) and the field: fix that op against the shapes above and propose again; anchor_mismatch means an `at` does not quote its paragraph (or names one past the end); the message quotes what that paragraph really says: re-read the original and retry with its index and whole current text; anchor_ambiguous / anchor_gone means that paragraph cannot be pinned in the document unambiguously (one of several identical lines), or an earlier op in the list removed it: anchor on a nearby paragraph with distinct text, or split the work into two proposals; quote_not_found / quote_ambiguous means the words to link, format or replace are not in that paragraph exactly once: quote more of the paragraph, exactly as the file spells it; engine_refused means the editor's engine refused the change, and the message gives its reason (a style the document does not define, a list level it has no format for): change that op to something the document supports, or leave it out; nothing_to_sort means there is nothing to put in order there (one line, lines apart from each other, or a table with merged cells): name two or more lines that follow each other, or a table without merged cells; no_bookmark means no bookmark of the file has that name: make it with set_bookmark earlier in the same list; not_in_a_table means the paragraph an `at` or a `through` quotes is not in a cell of that table: quote a paragraph inside the cell you mean; no_picture means that paragraph holds no picture of that number: find the paragraph that does in the original; no_chart / no_shape / not_in_a_list / no_list_before means the paragraph an `at` quotes holds no chart, no box or no numbered item, or no numbered list stands before it: find the paragraph that does in the original; bad_equation means the LaTeX does not read as an equation: fix it (no $ signs, no document commands) and propose again; no_contents / no_headings means there is no contents list to remove, or no heading to make one from: style the headings with set_style first; word_picture_outside_vault / picture_unreadable means insert_picture reads only a picture inside the vault, by its vault-relative path as the vault lists it: put the picture in the vault (or name the one already there) and retry; word_picture_format / picture_format means insert_picture takes a PNG, JPEG or GIF: convert the picture or pick another; word_engine_missing / ORI_WORD_ENGINE_MISSING / no_engine means this install cannot load the Word engine, so no structural edit can be applied here: say so, and fall back to edit_source_paragraphs for wording, or replace_source_file (your own tools on a copy) for structure; not_a_document / save_failed means the engine could not open or write this file: it is not a Word document it can edit; use replace_source_file with your own tools; revision_no_change means the ops change nothing in the file (the list is already bulleted, the style already applied): check what the document already says before proposing.
 
-If an edit_source_file proposal on a workbook is refused, nothing was written, and the code says why: not_a_list / empty / bad_op / unknown_op / unknown_field / missing_field / bad_field means the op list is malformed; the message names the op (by index) and the field: fix that op against the shapes above and propose again; xlsx_op_refused means the workbook cannot take that op as asked, and the sentence says why: a row or column line through a table, an array formula or a pivot (move the edit outside it), a tab that does not exist (the sentence quotes the name: use the tab name exactly), a name Excel cannot give or one already taken, the last sheet, nothing merged in an unmerge range, a chart that is not there (the sentence lists those that are). Change that op, or leave it out and say so; source_cell_mismatch / source_sheet_missing / format_sheet_unknown means a cell edit or format riding the ops does not match the SHIFTED workbook: address it as the ops leave the grid (two rows inserted above row 10 put row 10's cells in row 12); revision_no_change means the ops change nothing in the file (a tab already at that position, a rename to its own name): check what the workbook already has before proposing; source_kind_unsupported means these ops are for a workbook and this original is not one (or a Word op list was sent for a workbook): use the vocabulary of the file's own format.
+If an edit_source_file proposal on a workbook is refused, nothing was written, and the code says why: not_a_list / empty / bad_op / unknown_op / unknown_field / missing_field / bad_field means the op list is malformed; the message names the op (by index) and the field: fix that op against the shapes above and propose again; xlsx_op_refused means the workbook cannot take that op as asked, and the sentence says why: a table's heading row or its every row deleted, a line through an array formula or a pivot (move the edit outside it), a tab that does not exist (the sentence quotes the name: use the tab name exactly), a name Excel cannot give or one already taken, the last sheet, nothing merged in an unmerge range, a chart that is not there (the sentence lists those that are). Change that op, or leave it out and say so; source_cell_mismatch / source_sheet_missing / format_sheet_unknown means a cell edit or format riding the ops does not match the SHIFTED workbook: address it as the ops leave the grid (two rows inserted above row 10 put row 10's cells in row 12); revision_no_change means the ops change nothing in the file (a tab already at that position, a rename to its own name): check what the workbook already has before proposing; source_kind_unsupported means these ops are for a workbook and this original is not one (or a Word op list was sent for a workbook): use the vocabulary of the file's own format.
 
 revision_not_a_package / revision_wrong_kind means your revised copy does not open as the original's format — check the file you named; revision_no_change means your copy is byte-identical to the original; revision_path_not_absolute means revision.file_path must be absolute; revision_too_large names the cap; source_file_changed (at propose or accept) means the original moved — copy it again, redo the change, propose again; shadow_note_read_only means you tried to edit the NOTE of an office file — edit the FILE with the verbs above, or put notes about it in a new note.
 

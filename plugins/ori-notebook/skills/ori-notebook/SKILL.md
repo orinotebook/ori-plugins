@@ -1,13 +1,13 @@
 ---
 name: ori-notebook
 description: Use Ori Notebook, the person's notes app on this computer. Use whenever the person mentions Ori, Ori Notebook, their notebook or notebooks, a notebook or section of theirs by name, or asks to save, put, file or add something as a note or a page, to find or read what they wrote, or to tick a task in their notes; when they ask you to report to Ori or to report when you finish; and when they ask for a page, report, dashboard, log or tracker about something of their own (a job search, their money, their training) or slides from their notes (a .pptx, on their own template too), which live in Ori. Works through the `ori` command (ori save, ori add, ori find, ori read, ori report).
-version: 1.254.0
+version: 1.260.0
 license: MIT
 ---
 
 # Ori Notebook
 
-Skill version 1.254.0. The person keeps their notes in Ori Notebook: folders of plain Markdown on this computer, in `Documents/Ori Notebook/`. A **notebook** is a folder, a **section** a folder inside it, a **page** a `.md` file. You reach them by the names the person uses.
+Skill version 1.260.0. The person keeps their notes in Ori Notebook: folders of plain Markdown on this computer, in `Documents/Ori Notebook/`. A **notebook** is a folder, a **section** a folder inside it, a **page** a `.md` file. You reach them by the names the person uses.
 
 **Use the `ori` tools when your session has them**, and nothing more needs reading: each tool says how in its own description, they write even where your shell's sandbox cannot, and they stop for no permission. Use one door, not both. Without them, the `ori` command does the same; `ori <verb> --help` has its flags.
 
@@ -23,7 +23,7 @@ Skill version 1.254.0. The person keeps their notes in Ori Notebook: folders of 
 | Slides, a Word or an Excel file: make it your own way, then keep it in the notebook | `save_page` with `file` | `ori save --file talk.pptx` |
 | A page renamed or moved | `organize` | `ori rename "Feedback" "What customers say"`, `ori move` |
 | A day or an hour | `calendar` | `ori calendar` |
-| Work on a project: before, and once when it is done | `resume`, `hand_off` | `ori resume`, `ori handoff` |
+| Work on a project: before, and when its start asks | `resume`, `hand_off` | `ori resume`, `ori handoff` |
 | A report to the person | `report` | `ori report "<title>" --channel "<channel>" < report.md` |
 
 ## Always

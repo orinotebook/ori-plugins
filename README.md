@@ -1,10 +1,18 @@
 # Ori Notebook for agents
 
-Skills that let your agent use [Ori Notebook](https://www.orinotebook.com/): save a page, find and read what you wrote, add to a list, tick a task. Ori keeps your notebooks as plain Markdown files on your computer, and every change an agent makes is marked until you see it and undone in one press.
+What lets your agent use [Ori Notebook](https://www.orinotebook.com/): save a page, find and read what you wrote, add to a list, tick a task. Ori keeps your notebooks as plain Markdown files on your computer, and every change an agent makes is marked until you see it and undone in one press.
 
-The skill works through the `ori` command, which Ori Notebook puts on your computer when you install it. Install Ori first: [orinotebook.com](https://www.orinotebook.com/).
+On your computer, the skill works through the `ori` command, which Ori Notebook puts there when you install it. Install Ori first: [orinotebook.com](https://www.orinotebook.com/).
 
 ## Install
+
+**Claude on the web, your phone and the desktop app**
+
+In Claude, open [Customize, Plugins](https://claude.ai/customize/plugins), press Add, then Add marketplace, and enter `orinotebook/ori-plugins`. Add **Ori Notebook**, press Connect and sign in to Ori. Your notebooks need Ori Sync on.
+
+**Any other agent, in a chat with it**
+
+Send it this: `Set up Ori for me: orinotebook.com/connect`
 
 **Claude Code**
 
@@ -66,10 +74,13 @@ Ori Notebook installs this same skill for Claude Code and Codex on its first run
 
 - `plugins/ori-notebook/skills/ori-notebook/SKILL.md`: what an agent reads first: how to save, find, read and change pages, and the rules.
 - The files beside it, one for each kind of work, and `manual.md`, the long manual (properties, saved views, canvases, the block forms), read only when the work needs it.
+- `plugins/ori/`: for Claude on the web, your phone and the desktop app. Ori's connection and a short guide for using it.
 
-Skill version 1.275.1. This repository holds instructions only, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
+Skill version 1.275.1. This repository holds instructions and the address of Ori's connection, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
 
 ## Privacy
+
+Through the connection, your agent reads and changes the synced notebooks you choose when you sign in, and Remove in Ori's Settings, Agents ends it.
 
 Your agent reads and writes your notebooks through the `ori` command on your own computer, and what it reads goes to the AI service your agent uses. On a computer without your notebooks it can run `ori connect`: once you approve the link in Ori, it reads and writes them through Ori Sync. The skill has no telemetry. Ori's privacy policy: [orinotebook.com/privacy](https://www.orinotebook.com/privacy).
 

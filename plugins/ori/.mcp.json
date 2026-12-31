@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ori-notebook": {
+      "type": "http",
+      "url": "https://mcp.orinotebook.com/mcp"
+    }
+  }
+}

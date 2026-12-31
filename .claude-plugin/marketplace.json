@@ -7,7 +7,15 @@
   },
   "plugins": [
     {
+      "name": "ori",
+      "displayName": "Ori Notebook",
+      "source": "./plugins/ori",
+      "description": "Your notes in Claude, on the web, your phone and the desktop app. Claude finds what you wrote before it answers, and keeps what you tell it.",
+      "version": "1.0.0"
+    },
+    {
       "name": "ori-notebook",
+      "displayName": "Ori Notebook for Claude Code",
       "source": "./plugins/ori-notebook",
       "description": "Save, find and read pages in Ori Notebook, the local-first Markdown notebook, through the ori command. Every change an agent makes is marked in Ori and undone in one press.",
       "version": "1.275.1"

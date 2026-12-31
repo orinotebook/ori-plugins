@@ -66,7 +66,7 @@ When a receipt has `look_again` (the command prints it last), the page landed bu
 
 ## Markdown that shows well in Ori
 
-Headings, lists, task lists (`- [ ]`), tables, `> [!note]` callouts, toggle lists (`<details>`, `<summary>Question</summary>`, a blank line, the answer, a blank line, `</details>`), `[[Page name]]` links to their other pages, `==highlights==`, `$math$`, and mermaid code blocks for diagrams. Properties go in a leading `---` block (`tags: [job, 2026]`), only those their pages already use or they ask for.
+Headings, lists, task lists (`- [ ]`), tables, `> [!note]` callouts, toggle lists (`<details>`, `<summary>Question</summary>`, a blank line, the answer, a blank line, `</details>`), `[[Page name]]` links to their other pages, `==highlights==`, `$math$`, mermaid code blocks for diagrams, and ```sketch for a drawing they change by hand (`Desk → Refund (broken)`, a line each). Properties go in a leading `---` block (`tags: [job, 2026]`), only those their pages already use or they ask for.
 
 ## More
 

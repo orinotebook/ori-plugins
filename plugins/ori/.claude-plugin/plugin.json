@@ -1,7 +1,7 @@
 {
   "name": "ori",
   "displayName": "Ori Notebook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your notes in Claude, on the web, your phone and the desktop app. Claude finds what you wrote before it answers, and keeps what you tell it.",
   "author": {
     "name": "Ori Notebook",

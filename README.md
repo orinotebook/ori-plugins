@@ -76,7 +76,7 @@ Ori Notebook installs this same skill for Claude Code and Codex on its first run
 - The files beside it, one for each kind of work, and `manual.md`, the long manual (properties, saved views, canvases, the block forms), read only when the work needs it.
 - `plugins/ori/`: for Claude on the web, your phone and the desktop app. Ori's connection and a short guide for using it.
 
-Skill version 1.277.0. This repository holds instructions and the address of Ori's connection, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
+Skill version 1.282.0. This repository holds instructions and the address of Ori's connection, no app code. It is generated from Ori Notebook's own source, so it changes when the app does.
 
 ## Privacy
 
